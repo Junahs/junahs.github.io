@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "learn-gujarati",
+    "title": "Learn Gujarati",
+    "tagline": "An app for learning Gujarati, one small step at a time.",
+    "url": "",
+    "status": "soon",
+    "date": "2027-01-01",
+    "tags": [
+      "language",
+      "learning"
+    ],
+    "color": "#ff3b3b",
+    "textColor": "#17171f",
+    "shape": "quarter"
+  }
+]

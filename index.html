@@ -65,6 +65,9 @@
            font-weight: 600; padding: 3px 9px; border-radius: 999px; }
   .badge.wip { background: var(--yellow); color: var(--ink); }
   .badge.released { background: var(--ink); color: var(--cream); }
+  .badge.soon { background: var(--cream); color: var(--ink); }
+  div.card { cursor: default; }
+  div.card:hover { transform: none; border-color: var(--line); }
   .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .body h3 { margin: 0; font: 700 22px/1.15 "Fredoka", "Nunito", system-ui, sans-serif; }
   .body p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
@@ -105,7 +108,7 @@
   <div class="wrap">
     <header class="top">
       <a class="brand" href="./"><picture><source srcset="assets/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="assets/logo.svg" alt=""></picture><span>junahs</span></a>
-      <nav><a href="#games">Games</a><a href="#about">About</a></nav>
+      <nav><a href="#games">Games</a><a href="#apps">Apps</a><a href="#about">About</a></nav>
     </header>
 
     <div class="hero">
@@ -141,6 +144,14 @@
       <div class="grid" id="grid"><p class="empty">Loading…</p></div>
     </section>
 
+    <section id="apps">
+      <div class="section-head">
+        <h2>Apps</h2>
+        <span class="count" id="apps-count"></span>
+      </div>
+      <div class="grid" id="apps-grid"><p class="empty">Loading…</p></div>
+    </section>
+
     <section id="about" class="about">
       <div><h2>About</h2></div>
       <div>
@@ -165,36 +176,46 @@
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-  fetch('games.json', { cache: 'no-cache' })
-    .then(r => r.json())
-    .then(games => {
-      const grid = document.getElementById('grid');
-      const list = games.filter(g => !g.hidden).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      document.getElementById('count').textContent = `${list.length} game${list.length === 1 ? '' : 's'}`;
-      if (!list.length) { grid.innerHTML = '<p class="empty">First game coming soon.</p>'; return; }
-      grid.innerHTML = list.map(g => {
-        const thumb = g.thumbnail
-          ? `style="background-image:url('${esc(g.thumbnail)}')"`
-          : `style="background:${esc(g.color || '#2e2a40')};color:${esc(g.textColor || '#fff6e6')}"`;
-        const external = /^https?:/.test(g.url);
-        return `<a class="card" href="${esc(g.url)}" ${external ? 'target="_blank" rel="noopener"' : ''}>
-          <div class="thumb" ${thumb}>
-            ${g.thumbnail ? '' : esc(g.title)}
-            <span class="badge ${g.status === 'released' ? 'released' : 'wip'}">${esc(g.status || 'wip')}</span>
-          </div>
-          <div class="body">
-            <h3>${esc(g.title)}</h3>
-            <p>${esc(g.tagline)}</p>
-            <div class="tags">${(g.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
-            <div class="play">${esc(g.playLabel || (external ? 'Play on ' + new URL(g.url).hostname : 'Play now'))} →</div>
-          </div>
-        </a>`;
-      }).join('');
-    })
-    .catch(() => {
-      document.getElementById('grid').innerHTML =
-        '<p class="empty">Couldn\'t load games.json — if you opened this file directly, run it through a local server (see README).</p>';
-    });
+  const badge = st => st === 'released' ? ['released', 'released'] : st === 'soon' ? ['soon', 'coming soon'] : ['wip', st || 'wip'];
+
+  function renderList(file, gridId, countId, noun, emptyMsg) {
+    const grid = document.getElementById(gridId);
+    fetch(file, { cache: 'no-cache' })
+      .then(r => r.json())
+      .then(items => {
+        const list = items.filter(g => !g.hidden).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        document.getElementById(countId).textContent = `${list.length} ${noun}${list.length === 1 ? '' : 's'}`;
+        if (!list.length) { grid.innerHTML = `<p class="empty">${emptyMsg}</p>`; return; }
+        grid.innerHTML = list.map(g => {
+          const thumb = g.thumbnail
+            ? `style="background-image:url('${esc(g.thumbnail)}')"`
+            : `style="background:${esc(g.color || '#2e2a40')};color:${esc(g.textColor || '#fff6e6')}"`;
+          const [cls, label] = badge(g.status);
+          const external = g.url && /^https?:/.test(g.url);
+          const tag = g.url ? 'a' : 'div';
+          const attrs = g.url ? `href="${esc(g.url)}" ${external ? 'target="_blank" rel="noopener"' : ''}` : '';
+          const action = g.playLabel || (!g.url ? 'Coming soon' : external ? 'Play on ' + new URL(g.url).hostname : 'Play now');
+          return `<${tag} class="card" ${attrs}>
+            <div class="thumb" ${thumb}>
+              ${g.thumbnail ? '' : esc(g.title)}
+              <span class="badge ${cls}">${esc(label)}</span>
+            </div>
+            <div class="body">
+              <h3>${esc(g.title)}</h3>
+              <p>${esc(g.tagline)}</p>
+              <div class="tags">${(g.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+              <div class="play">${esc(action)}${g.url ? ' →' : ''}</div>
+            </div>
+          </${tag}>`;
+        }).join('');
+      })
+      .catch(() => {
+        grid.innerHTML = `<p class="empty">Couldn't load ${file}. If you opened this file directly, run it through a local server (see README).</p>`;
+      });
+  }
+
+  renderList('games.json', 'grid', 'count', 'game', 'First game coming soon.');
+  renderList('apps.json', 'apps-grid', 'apps-count', 'app', 'First app coming soon.');
 </script>
 </body>
 </html>
