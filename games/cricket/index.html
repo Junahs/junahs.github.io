@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junahs Cricket — a junahs game</title>
+<meta name="description" content="Junahs Cricket is a free browser cricket game. Bat, bowl, build a career from grassroots to international, or play a friend online. No ads, no install.">
+<link rel="canonical" href="https://junahs.com/games/cricket/">
+<meta property="og:title" content="Junahs Cricket — bat, bowl and time it right">
+<meta property="og:description" content="Free cricket in your browser. Eight shots, a career to climb and matches against friends online. No ads, no install.">
+<meta property="og:image" content="https://junahs.com/assets/games/cricket.jpg">
+<meta property="og:url" content="https://junahs.com/games/cricket/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff3b3b">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/app-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Match day: the game's own look. Flat colour, thick ink outlines, and the painted boards around the boundary. */
+  :root {
+    --red: #ff3b3b; --yellow: #ffc21a; --blue: #2f6bff; --ink: #17171f; --cream: #fff6e6; --green: #3f9b4f;
+    --soft: #5d5446; --line: 4px solid var(--ink); --drop: 0 6px 0 var(--ink); --radius: 18px;
+    --font: "Fredoka", "Nunito", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 18px/1.5 var(--font); }
+  a { color: inherit; }
+  img, video { max-width: 100%; display: block; }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1; letter-spacing: -.015em; font-weight: 700; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 8px; }
+  .on-blue :focus-visible, .on-ink :focus-visible { outline-color: var(--yellow); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 28px; border: 3px solid var(--ink); border-radius: 999px; background: var(--yellow); color: var(--ink); font: 700 19px var(--font); text-decoration: none; box-shadow: 0 5px 0 var(--ink); transition: transform .1s, box-shadow .1s; }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--ink); }
+  .btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
+  .btn.plain { background: var(--cream); }
+
+  /* the title screen */
+  .hero { display: grid; grid-template-columns: minmax(480px, 46%) 1fr; min-height: min(760px, 92vh); background: var(--green); border-bottom: 5px solid var(--ink); overflow: hidden; }
+  .panel { position: relative; z-index: 1; display: flex; flex-direction: column; background: var(--red); border-right: 5px solid var(--ink); border-bottom-right-radius: 110px; padding: 24px 40px 44px max(24px, calc((100vw - 1120px) / 2 + 24px)); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 18px 8px 10px; border-radius: 999px; background: var(--ink); color: var(--cream); font-weight: 700; font-size: 19px; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; }
+  .pitch { margin-block: auto; padding-block: 36px 8px; }
+  h1 { font-size: clamp(64px, 8.4vw, 124px); line-height: .86; letter-spacing: -.03em; }
+  .lede { font-size: clamp(20px, 2vw, 24px); line-height: 1.35; font-weight: 500; margin: 24px 0 30px; max-width: 25ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+  .note { font-weight: 500; font-size: 16px; margin-top: 24px; }
+  .ground { position: relative; margin-left: -110px; }
+  .ground video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 100%; }
+
+  /* the boards around the boundary */
+  .boards { height: 44px; border-bottom: 5px solid var(--ink); background-size: 480px 44px; background-position: 50% 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 44'%3E%3Cpath fill='%23fff6e6' d='M0 0h120v44H0zM240 0h120v44H240z'/%3E%3Cpath fill='%232f6bff' d='M120 0h120v44H120z'/%3E%3Cpath fill='%23ffc21a' d='M360 0h120v44H360z'/%3E%3Cpath fill='%2317171f' d='M60 12l11 20H49z'/%3E%3Ccircle cx='180' cy='22' r='10' fill='%23fff6e6'/%3E%3Crect x='290' y='12' width='20' height='20' rx='4' fill='%2317171f'/%3E%3Cpath fill='%2317171f' d='M431 32h-22a22 22 0 0 1 22-22z'/%3E%3C/svg%3E"); }
+
+  section { padding-block: 92px; }
+  h2 { font-size: clamp(40px, 5.4vw, 66px); letter-spacing: -.025em; }
+  .intro { font-size: 20px; line-height: 1.5; margin-top: 18px; max-width: 54ch; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .on-ink { background: var(--ink); color: var(--cream); }
+  .on-blue { background: var(--blue); color: #fff; }
+  .on-yellow { background: var(--yellow); }
+
+  .shot { margin: 0; }
+  .shot img, .shot video { width: 100%; height: auto; aspect-ratio: 540 / 996; object-fit: cover; border: var(--line); border-radius: 26px; background: var(--green); }
+  .on-ink .shot img { border-color: var(--cream); }
+  .shot figcaption { font-weight: 500; font-size: 16px; line-height: 1.35; margin-top: 12px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .two .shot:nth-child(2) { margin-top: 56px; }
+
+  /* pick a shot */
+  .bat { grid-template-columns: 1.35fr .65fr; }
+  .picker { display: grid; grid-template-columns: 330px 1fr; gap: 36px; align-items: center; margin-top: 40px; }
+  .wheel { position: relative; width: 330px; aspect-ratio: 1; }
+  .wheel svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wheel svg .aim { transform-origin: 100px 100px; transition: transform .22s cubic-bezier(.3, 1.4, .5, 1); }
+  .wheel button { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px; padding: 0; border: 3px solid var(--ink); border-radius: 50%; background: var(--cream); cursor: pointer; transform: rotate(var(--a)) translateY(-134px); touch-action: manipulation; }
+  .wheel button svg { position: static; display: block; width: 26px; height: 26px; margin: auto; }
+  .wheel button:hover { background: var(--yellow); }
+  .wheel button[aria-pressed=true] { background: var(--red); }
+  .wheel button:focus-visible { border-radius: 50%; }
+  .name { font-size: 34px; } .told p { margin-top: 10px; } .told { min-height: 215px; align-self: center; }
+  .told .keys { font-size: 16px; color: var(--soft); }
+  kbd { display: inline-block; min-width: 28px; padding: 1px 8px; border: 2px solid var(--ink); border-bottom-width: 4px; border-radius: 8px; background: #fff; color: var(--ink); font: 600 15px var(--font); text-align: center; }
+
+  /* bowling sum */
+  .sum { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 10px; max-width: 440px; }
+  .sum li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 18px; border-radius: 12px; background: #2a2a36; font-weight: 500; }
+  .sum b { color: var(--yellow); }
+  .sum .all { background: var(--red); color: var(--ink); font-weight: 700; } .sum .all b { color: inherit; }
+
+  /* career ladder */
+  .ladder { list-style: none; margin: 52px 0 64px; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; }
+  .ladder li { height: calc(180px + var(--n) * 30px); padding: 12px; border: var(--line); margin-left: -4px; background: var(--green) 50% 38% / cover; border-radius: 16px 16px 0 0; display: flex; align-items: flex-end; }
+  .ladder li:first-child { margin-left: 0; }
+  .ladder span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--ink); color: var(--cream); font-weight: 600; font-size: 16px; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .trio h3, .modes h3 { font-size: 26px; margin: 22px 0 8px; }
+
+  .join { margin-top: 30px; padding: 0; list-style: none; display: grid; gap: 14px; counter-reset: n; }
+  .join li { counter-increment: n; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; font-size: 19px; font-weight: 500; }
+  .join li::before { content: counter(n); width: 44px; height: 44px; display: grid; place-items: center; border: 3px solid var(--ink); border-radius: 50%; background: var(--yellow); color: var(--ink); font-weight: 700; }
+  .narrow { max-width: 300px; margin-inline: auto; }
+
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+  .mode { border: var(--line); border-radius: var(--radius); box-shadow: var(--drop); background: #fffdf8; padding: 22px 24px 26px; }
+  .mode svg { width: 60px; height: 60px; border-radius: 14px; }
+  .mode h3 { margin-top: 16px; }
+
+  .final { background: var(--green); border-block: 5px solid var(--ink); }
+  .final .split { grid-template-columns: 1fr auto; }
+  .final .cta { margin-top: 30px; }
+  .final .intro { font-weight: 500; }
+  .scan { display: flex; align-items: center; gap: 20px; padding: 18px 26px 18px 18px; background: var(--cream); border: var(--line); border-radius: var(--radius); box-shadow: var(--drop); max-width: 380px; }
+  .scan img { width: 132px; height: 132px; border-radius: 8px; }
+  .scan strong { display: block; font-size: 20px; }
+
+  footer { padding-block: 34px 44px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; font-size: 16px; }
+  footer .sig { display: flex; align-items: center; gap: 10px; font-size: 18px; } footer .sig img { width: 28px; height: 28px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .ground { order: -1; margin: 0; height: clamp(280px, 70vw, 620px); }
+    .panel { border-right: 0; border-top: 5px solid var(--ink); border-radius: 30px 30px 0 0; margin-top: -28px; padding: 22px 24px 36px; }
+    .pitch { padding-top: 26px; }
+    .split, .bat, .final .split { grid-template-columns: 1fr; gap: 48px; }
+    .bat .shot { max-width: 320px; margin-inline: auto; }
+    .trio { gap: 20px; }
+    .modes { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding-inline: 18px; } .panel { padding-inline: 18px; }
+    section { padding-block: 68px; }
+    h1 { font-size: clamp(64px, 21vw, 96px); }
+    .cta .btn { flex: 1 1 auto; }
+    .picker { grid-template-columns: 1fr; gap: 26px; justify-items: center; } .told { width: 100%; min-height: 190px; }
+    .two { gap: 14px; } .two .shot:nth-child(2) { margin-top: 32px; } .shot figcaption { font-size: 15px; }
+    .ladder { grid-template-columns: 1fr 1fr; gap: 12px; margin-block: 38px 52px; } .ladder li { height: auto; aspect-ratio: 1; margin: 0; padding: 10px; border-radius: 16px; background-position: 50% 26%; }
+    .trio { grid-template-columns: 1fr; gap: 28px; } .trio > div { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: 18px; } .trio .shot { grid-row: span 2; } .trio .shot img { border-width: 3px; border-radius: 18px; } .trio h3 { margin-top: 12px; font-size: 24px; } .trio p { font-size: 17px; }
+    .modes { grid-template-columns: 1fr; gap: 18px; } .mode { display: grid; grid-template-columns: 60px 1fr; column-gap: 18px; padding: 18px; } .mode svg { grid-row: span 2; } .mode h3 { margin: 2px 0 4px; }
+    .scan { padding-right: 18px; }
+  }
+  @media (max-width: 370px) { .wheel { zoom: .84; } .scan { gap: 14px; padding: 14px; } .scan img { width: 100px; height: 100px; } .scan p { font-size: 16px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .wheel svg .aim { transition: none; } }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="panel">
+      <a class="brand" href="../../"><img src="../../assets/logo-dark.svg" alt="">junahs</a>
+      <div class="pitch">
+        <h1>Junahs Cricket</h1>
+        <p class="lede">Bat, bowl and time it right. Cricket for a spare five minutes, on your phone or computer.</p>
+        <div class="cta">
+          <a class="btn" href="https://cricket.junahs.com/" target="_blank" rel="noopener">Play now</a>
+          <a class="btn plain" href="#batting">How to play</a>
+        </div>
+        <p class="note">Free. No ads. Nothing to install.</p>
+      </div>
+    </div>
+    <div class="ground"><video data-loop src="hero.mp4" poster="img/hero.jpg" muted loop playsinline autoplay aria-label="A batter in red waiting at the crease, next to a bowler in blue tossing a ball from hand to hand"></video></div>
+  </header>
+  <div class="boards" aria-hidden="true"></div>
+
+  <main>
+  <section id="batting">
+    <div class="wrap split bat">
+      <div>
+        <h2>Eight shots. One moment.</h2>
+        <p class="intro">Watch the ball, choose where to hit it, and act as it reaches you. A short flick keeps it along the ground. A long flick goes for six, with less room for error.</p>
+        <div class="picker">
+          <div class="wheel" role="group" aria-label="Pick a shot to see when to play it">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="60" fill="#3f9b4f" stroke="#17171f" stroke-width="3"/><rect x="91" y="68" width="18" height="64" rx="2" fill="#ead9b0"/><g class="aim" id="aim"><path d="M100 96V58" stroke="#17171f" stroke-width="9" stroke-linecap="round"/><path d="M100 96V58" stroke="#ffc21a" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="52" r="7" fill="#ff3b3b" stroke="#17171f" stroke-width="3"/></g></svg>
+          </div>
+          <div class="told" aria-live="polite"><h3 class="name" id="shotName"></h3><p id="shotWhen"></p><p class="keys" id="shotKeys"></p></div>
+        </div>
+      </div>
+      <figure class="shot"><video data-loop src="play.mp4" poster="img/play.jpg" muted loop playsinline preload="metadata" width="540" height="996" aria-label="Two balls of batting on a phone: a six and a four, both straight down the ground"></video></figure>
+    </div>
+  </section>
+
+  <section class="on-ink" id="bowling">
+    <div class="wrap split">
+      <div>
+        <h2>Out-think the batter</h2>
+        <p class="intro">Every batter has balls they love and balls they dread. Pick fast or spin, choose your ball, place it on the pitch and let go on the red. Wickets are never luck: each ball gets a rating, and 100 takes the wicket.</p>
+        <ul class="sum" aria-label="How one wicket ball added up">
+          <li>They struggle with quicker spin <b>+20</b></li>
+          <li>You changed your pace <b>+20</b></li>
+          <li>They struggle with yorkers <b>+14</b></li>
+          <li>You let go at the perfect moment <b>+8</b></li>
+          <li class="all">Add the rest, and it reaches 100 <b>Out!</b></li>
+        </ul>
+      </div>
+      <div class="two">
+        <figure class="shot"><img src="img/aim.jpg" alt="Choosing a ball for Sweep Marlow, with their weak points and favourites listed" loading="lazy" width="540" height="996"><figcaption>Read the batter, then pick your ball.</figcaption></figure>
+        <figure class="shot"><img src="img/wicket.jpg" alt="Caught behind! The ball rating reads 100, a wicket ball" loading="lazy" width="540" height="996"><figcaption>See exactly why it worked.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-yellow" id="career">
+    <div class="wrap">
+      <h2>From the duckpond to your country</h2>
+      <p class="intro">Make one cricketer and take them all the way up. Start at the local rec, earn your promotions, get picked up at the franchise auction, and win the World Shield. The grounds get bigger, and so do the bowlers’ tricks.</p>
+      <ol class="ladder" aria-label="The six career levels">
+        <li style="--n:0;background-image:url(img/ground0.jpg)"><span>Grassroots</span></li>
+        <li style="--n:1;background-image:url(img/ground1.jpg)"><span>Club</span></li>
+        <li style="--n:2;background-image:url(img/ground2.jpg)"><span>Academy</span></li>
+        <li style="--n:3;background-image:url(img/ground3.jpg)"><span>County</span></li>
+        <li style="--n:4;background-image:url(img/ground4.jpg)"><span>Franchise</span></li>
+        <li style="--n:5;background-image:url(img/ground5.jpg)"><span>International</span></li>
+      </ol>
+      <div class="trio">
+        <div><figure class="shot"><img src="img/make.jpg" alt="Creating a cricketer, with shirt patterns that unlock at each level" loading="lazy" width="540" height="996"></figure><h3>Make them yours</h3><p>Choose their face, kit and shirt number, and unlock new kit as you climb. Be a batter, a bowler or an all-rounder.</p></div>
+        <div><figure class="shot"><img src="img/hub.jpg" alt="A County season for Kiran, an all-rounder: three wins, form 9.0, next match against Ironbridge" loading="lazy" width="540" height="996"></figure><h3>Play your season</h3><p>Train in the nets, play the league, then reach the final. Play well to earn points for your timing, power, control and more.</p></div>
+        <div><figure class="shot"><img src="img/traits.jpg" alt="Traits earned by playing, such as Finisher and Six Machine, each with a good and a bad side" loading="lazy" width="540" height="996"></figure><h3>Earn your traits</h3><p>Hit enough sixes and become a Six Machine. All ten traits help you in one way and cost you in another.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="on-blue" id="friends">
+    <div class="wrap split">
+      <figure class="shot narrow"><img src="img/online.jpg" alt="Your game is ready: a QR code and a six letter code to send to a friend" loading="lazy" width="540" height="996"></figure>
+      <div>
+        <h2>Play a friend, wherever they are</h2>
+        <ol class="join">
+          <li>Start a game and send your friend the link, or let them scan the code.</li>
+          <li>They join in their own browser. No accounts, nothing to download.</li>
+          <li>Three overs each. One bowls, the other bats, then you swap.</li>
+        </ol>
+        <p class="intro">Sitting next to each other? Two of you can share one keyboard, with the bowler picking their ball in secret.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="modes">
+    <div class="wrap">
+      <h2>Got a minute? Got an hour?</h2>
+      <div class="modes">
+        <div class="mode"><svg viewBox="0 0 40 40" style="background:#ffc21a" aria-hidden="true"><g stroke="#17171f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M27 7l7 7-15 15-7-7z" fill="#fff6e6"/><path d="M14 27l-6 6" stroke-width="5"/><circle cx="31" cy="30" r="5.5" fill="#ff3b3b"/></g></svg><h3>Match</h3><p>Win the toss, set your field and chase a target. Three overs each.</p></div>
+        <div class="mode"><svg viewBox="0 0 40 40" style="background:#ff3b3b" aria-hidden="true"><g stroke="#17171f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 34V25h9v9zM15.5 34V17h9v17zM25 34V8h9v26z" fill="#fff6e6"/></g></svg><h3>Chase</h3><p>Eight teams, from the Back Gardeners to the Midnight Masters. Beat one to meet the next.</p></div>
+        <div class="mode"><svg viewBox="0 0 40 40" style="background:#ffc21a" aria-hidden="true"><g stroke="#17171f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="8" width="28" height="26" rx="4" fill="#fff6e6"/><path d="M6 15h28M13 5v5M27 5v5"/></g><g fill="#ff3b3b"><circle cx="13" cy="21" r="2.4"/><circle cx="20" cy="21" r="2.4"/><circle cx="27" cy="21" r="2.4"/><circle cx="13" cy="28" r="2.4"/><circle cx="20" cy="28" r="2.4"/><circle cx="27" cy="28" r="2.4"/></g></svg><h3>Daily over</h3><p>Six balls a day, the same for everyone. One go, then share your score.</p></div>
+        <div class="mode"><svg viewBox="0 0 40 40" style="background:#3f9b4f" aria-hidden="true"><g stroke="#17171f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="20" cy="20" r="14" fill="#fff6e6"/><circle cx="20" cy="20" r="8" fill="#ffc21a"/><circle cx="20" cy="20" r="2.5" fill="#ff3b3b"/></g></svg><h3>Nets</h3><p>New to cricket? Practise any shot in slow motion until it clicks.</p></div>
+        <div class="mode"><svg viewBox="0 0 40 40" style="background:#ff3b3b" aria-hidden="true"><g stroke="#17171f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M29 5l7 7-19 19-7-7z" fill="#ffc21a"/><path d="M12 29l-6 6" stroke-width="6"/></g></svg><h3>Just bat</h3><p>Five overs, three wickets, and your best score to beat.</p></div>
+        <div class="mode"><svg viewBox="0 0 40 40" style="background:#2f6bff" aria-hidden="true"><g stroke="#17171f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="20" cy="20" r="13" fill="#ff3b3b"/><path d="M14 9c5 6 5 16 0 22" stroke="#fff6e6"/><path d="M20 12v3M21.5 19v3M20 26v3" stroke="#fff6e6"/></g></svg><h3>Just bowl</h3><p>Three overs of fast or spin. Take as many wickets as you can.</p></div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <section class="final">
+    <div class="wrap split">
+      <div>
+        <h2>You’re in next</h2>
+        <p class="intro">Junahs Cricket is free and opens straight in your browser.</p>
+        <div class="cta"><a class="btn" href="https://cricket.junahs.com/" target="_blank" rel="noopener">Play now</a></div>
+      </div>
+      <div class="scan"><img src="img/qr.svg" alt="QR code for cricket.junahs.com" width="132" height="132"><p><strong>On a computer?</strong>Scan to play on your phone at cricket.junahs.com</p></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <footer>
+      <span class="sig"><img src="../../assets/logo.svg" alt=""><span>a <b>junahs</b> game</span></span>
+      <nav aria-label="Junahs">
+        <a href="../../">More games</a>
+        <a href="https://www.instagram.com/a.junahs.game/" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@a.junahs.game" rel="noopener">TikTok</a>
+        <a href="https://www.linkedin.com/company/junahs" rel="noopener">LinkedIn</a>
+        <a href="mailto:hello@junahs.com">hello@junahs.com</a>
+      </nav>
+    </footer>
+  </div>
+
+<script>
+  (function () {
+    // The eight shots, clockwise from straight ahead, for a right-handed batter.
+    var SHOTS = [
+      ['Straight drive', 'Back past the bowler. Best when the ball lands close to you and in line with the stumps.', 'up', ['↑']],
+      ['Cover drive', 'Best when the ball lands close to you and a little to the right.', 'up and right', ['↑', '→']],
+      ['Square cut', 'Best for a short ball out to the right.', 'right', ['→']],
+      ['Late cut', 'Guides the ball behind you. Best for a good length ball out to the right.', 'down and right', ['↓', '→']],
+      ['Block', 'Keeps your wicket safe against any ball, but rarely scores.', 'down', ['↓']],
+      ['Leg glance', 'Helps the ball on its way behind you. Best when it comes in at your legs.', 'down and left', ['↓', '←']],
+      ['Pull', 'Best for a short ball at your body.', 'left', ['←']],
+      ['Cow corner', 'The big swing. Best for a full or good length ball at the stumps.', 'up and left', ['↑', '←']]
+    ];
+    var wheel = document.querySelector('.wheel'), aim = document.getElementById('aim'), turn = 0, buttons;
+    function show(i) {
+      var s = SHOTS[i];
+      turn += ((i * 45 - turn) % 360 + 540) % 360 - 180; // the short way round
+      aim.style.transform = 'rotate(' + turn + 'deg)';
+      document.getElementById('shotName').textContent = s[0];
+      document.getElementById('shotWhen').textContent = s[1];
+      document.getElementById('shotKeys').innerHTML = 'Flick ' + s[2] + ', or press ' + s[3].map(function (k) { return '<kbd>' + k + '</kbd>'; }).join(' ') + (i === 4 ? '.' : '. Add <kbd>Shift</kbd> for a big hit.');
+      buttons.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === i)); });
+    }
+    buttons = SHOTS.map(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.innerHTML = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 22V5M5.5 12L13 4.5 20.5 12" fill="none" stroke="#17171f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'; b.setAttribute('aria-label', s[0]); b.title = s[0]; b.style.setProperty('--a', i * 45 + 'deg');
+      b.addEventListener('click', function () { show(i); });
+      wheel.appendChild(b); return b;
+    });
+    show(1);
+
+    // Films play only while they are on screen, and wait for a press if you prefer less motion.
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video[data-loop]').forEach(function (v) {
+      if (calm) { v.removeAttribute('autoplay'); v.pause(); if (!v.closest('.ground')) v.controls = true; return; }
+      if (!('IntersectionObserver' in window)) { v.play().catch(function () {}); return; }
+      new IntersectionObserver(function (seen) { if (seen[0].isIntersecting) v.play().catch(function () {}); else v.pause(); }, { threshold: .15 }).observe(v);
+    });
+  })();
+</script>
+</body>
+</html>

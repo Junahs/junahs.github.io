@@ -1,5 +1,25 @@
 [
   {
+    "slug": "cricket",
+    "title": "Junahs Cricket",
+    "tagline": "Bat, bowl and time it right. Build a career from grassroots to international, or play a friend online.",
+    "url": "games/cricket/",
+    "playLabel": "See Junahs Cricket",
+    "status": "released",
+    "date": "2026-12-27",
+    "tags": [
+      "sport",
+      "career",
+      "multiplayer",
+      "keyboard",
+      "touch"
+    ],
+    "thumbnail": "assets/games/cricket.jpg",
+    "color": "#ff3b3b",
+    "textColor": "#17171f",
+    "shape": "quarter"
+  },
+  {
     "slug": "garba-beat",
     "title": "Garba Beat",
     "tagline": "The Navratri rhythm game. Dance garba and dandiya to 17 songs across 12 venues, solo or with friends.",
