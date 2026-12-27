@@ -36,5 +36,25 @@
     "thumbnail": "assets/games/garba-beat.jpg",
     "color": "#1a1033",
     "shape": "circle"
+  },
+  {
+    "slug": "derelict",
+    "title": "Derelict",
+    "tagline": "A real-time sci-fi roguelike. Board abandoned ships, salvage what you can and get out before your oxygen runs dry.",
+    "url": "https://shanujpatel.github.io/derelict/",
+    "playLabel": "Play Derelict",
+    "status": "released",
+    "date": "2026-10-09",
+    "tags": [
+      "roguelike",
+      "sci-fi",
+      "daily",
+      "keyboard",
+      "gamepad",
+      "touch"
+    ],
+    "thumbnail": "assets/games/derelict.jpg",
+    "color": "#17171f",
+    "shape": "triangle"
   }
 ]
