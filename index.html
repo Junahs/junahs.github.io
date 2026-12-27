@@ -96,6 +96,22 @@
   .feat-more { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   @media (max-width: 800px) { .featured { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; } }
 
+  .carousel { border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+  .track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: var(--radius); }
+  .carousel .featured { border-bottom: 0; scroll-snap-align: start; padding-bottom: 32px; }
+  .car-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .dots { display: flex; gap: 8px; }
+  .dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: var(--line); cursor: pointer; transition: width .25s, background .25s; }
+  .dots button[aria-current="true"] { width: 28px; background: var(--yellow); }
+  .arrows { display: flex; gap: 10px; }
+  .arrow { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; }
+  .arrow:hover { border-color: var(--muted); }
+  .arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .dots button:focus-visible, .arrow:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+
   @media (max-width: 700px) {
     .about { grid-template-columns: 1fr; gap: 16px; }
     nav a { margin-left: 14px; }
@@ -116,7 +132,9 @@
       <p>Junahs is a one-person label for quick, weird and (hopefully) fun browser games and experiments. Everything here plays in your browser — no installs.</p>
     </div>
 
-    <section class="featured" aria-labelledby="feat-cricket">
+    <section class="carousel" aria-roledescription="carousel" aria-label="Featured">
+      <div class="track" id="track" tabindex="0">
+    <div class="featured slide" role="group" aria-roledescription="slide" aria-labelledby="feat-cricket">
       <a class="feat-media" href="games/cricket/"><img src="assets/games/cricket.jpg" alt="Junahs Cricket: a batter in red at the crease and a bowler in blue tossing the ball" width="1280" height="720"></a>
       <div class="feat-body">
         <span class="feat-tag">New</span>
@@ -134,9 +152,9 @@
         </div>
         <p class="feat-note">Free · No ads · No install</p>
       </div>
-    </section>
+    </div>
 
-    <section class="featured" aria-labelledby="feat-title">
+    <div class="featured slide" role="group" aria-roledescription="slide" aria-labelledby="feat-title">
       <a class="feat-media" href="games/garba-beat/"><img src="assets/games/garba-beat.jpg" alt="Garba Beat gameplay in three venues: a society courtyard, a rooftop garba and a party plot" width="1280" height="720"></a>
       <div class="feat-body">
         <span class="feat-tag">Navratri 2026</span>
@@ -153,6 +171,35 @@
           <a class="feat-more" href="games/garba-beat/">See all features →</a>
         </div>
         <p class="feat-note">Free · No ads · No install</p>
+      </div>
+    </div>
+
+    <div class="featured slide" role="group" aria-roledescription="slide" aria-labelledby="feat-bolo">
+      <a class="feat-media" href="apps/bolo-gujarati/"><img src="assets/apps/bolo-gujarati.jpg" alt="Bolo Gujarati screens: today's lesson, a new phrase and the phrasebook" width="1280" height="720" loading="lazy"></a>
+      <div class="feat-body">
+        <span class="feat-tag">New app</span>
+        <h2 id="feat-bolo">Bolo Gujarati</h2>
+        <p class="feat-lede">Learn to speak and understand everyday Gujarati, one small step at a time.</p>
+        <ul class="feat-list">
+          <li>Five levels, from kem chho? to real conversations</li>
+          <li>Recorded voices, with a slow version of every phrase</li>
+          <li>Speak out loud, then say it from memory</li>
+          <li>Sound trainer, spaced review and a phrasebook</li>
+        </ul>
+        <div class="feat-actions">
+          <a class="btn" href="https://bologujarati.junahs.com/" target="_blank" rel="noopener">Start learning</a>
+          <a class="feat-more" href="apps/bolo-gujarati/">See all features →</a>
+        </div>
+        <p class="feat-note">Free · No sign-up · Works in your browser</p>
+      </div>
+    </div>
+      </div>
+      <div class="car-controls">
+        <div class="dots" id="dots"></div>
+        <div class="arrows">
+          <button type="button" class="arrow" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="arrow" id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
     </section>
 
@@ -191,6 +238,32 @@
     <footer>© <span id="yr"></span> Junahs · junahs.com · Made in London. Every game here is <b>a junahs game</b>.</footer>
   </div>
 
+<script>
+  (function () {
+    var track = document.getElementById('track'); if (!track) return;
+    var slides = [].slice.call(track.children), dots = document.getElementById('dots'), cur = 0, timer;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    slides.forEach(function (s, i) {
+      s.setAttribute('aria-label', (i + 1) + ' of ' + slides.length);
+      var b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-label', 'Show ' + s.querySelector('h2').textContent);
+      b.addEventListener('click', function () { go(i); });
+      dots.appendChild(b);
+    });
+    function go(i) { cur = (i + slides.length) % slides.length; track.scrollTo({ left: cur * track.clientWidth }); mark(); }
+    function mark() { [].forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === cur ? 'true' : 'false'); }); }
+    track.addEventListener('scroll', function () { var i = Math.round(track.scrollLeft / track.clientWidth); if (i !== cur) { cur = i; mark(); } }, { passive: true });
+    document.getElementById('prev').addEventListener('click', function () { go(cur - 1); stop(); });
+    document.getElementById('next').addEventListener('click', function () { go(cur + 1); stop(); });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(cur + 1); stop(); } if (e.key === 'ArrowLeft') { go(cur - 1); stop(); } });
+    function start() { if (!still) { clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 7000); } }
+    function stop() { clearInterval(timer); }
+    var box = track.parentNode;
+    box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', start);
+    box.addEventListener('focusin', stop); box.addEventListener('touchstart', stop, { passive: true });
+    mark(); start();
+  })();
+</script>
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 
