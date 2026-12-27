@@ -1,17 +1,19 @@
 [
   {
-    "slug": "learn-gujarati",
-    "title": "Learn Gujarati",
-    "tagline": "An app for learning Gujarati, one small step at a time.",
-    "url": "",
-    "status": "soon",
-    "date": "2027-01-01",
+    "slug": "bolo-gujarati",
+    "title": "Bolo Gujarati",
+    "tagline": "Learn to speak and understand everyday Gujarati, one small step at a time.",
+    "url": "apps/bolo-gujarati/",
+    "playLabel": "See Bolo Gujarati",
+    "status": "released",
+    "date": "2026-12-27",
     "tags": [
       "language",
-      "learning"
+      "speaking",
+      "listening"
     ],
-    "color": "#ff3b3b",
-    "textColor": "#17171f",
-    "shape": "quarter"
+    "thumbnail": "assets/apps/bolo-gujarati.jpg",
+    "color": "#ffc21a",
+    "textColor": "#17171f"
   }
 ]
