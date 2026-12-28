@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bolo Gujarati — a junahs app</title>
-<meta name="description" content="Bolo Gujarati helps you speak and understand everyday Gujarati, one small step at a time. Five levels from first words to real conversation, with recorded voices, a sound trainer, spaced review and a phrasebook.">
+<meta name="description" content="Bolo Gujarati helps you speak and understand everyday Gujarati, one small step at a time. Five levels from first words to real conversation, with games, a family tree, open conversations, hands-free lessons and a phrasebook.">
 <meta property="og:title" content="Bolo Gujarati — learn to speak everyday Gujarati">
-<meta property="og:description" content="Short lessons, real voices and speaking practice. From kem chho? to real conversations with family. Plays in your browser.">
+<meta property="og:description" content="Short lessons, games and speaking practice. From kem chho? to real conversations with family. Works in your browser.">
 <meta property="og:image" content="https://junahs.com/assets/apps/bolo-gujarati.jpg">
 <meta property="og:url" content="https://junahs.com/apps/bolo-gujarati/">
 <meta property="og:type" content="website">
@@ -89,11 +89,7 @@
   .step h3 { font-size: 21px; font-weight: 600; margin: 18px 0 6px; display: flex; gap: 10px; align-items: baseline; }
   .step h3::before { counter-increment: step; content: counter(step); flex: none; width: 28px; height: 28px; border-radius: 9px; background: var(--gold); color: var(--ink); display: grid; place-items: center; font-size: 15px; }
   .step p { color: var(--muted); font-size: 16px; margin: 0; }
-  .speak { aspect-ratio: 469 / 760; border-radius: var(--radius); border: 1px solid var(--line); background: var(--ink-2); display: grid; place-items: center; align-content: center; gap: 18px; padding: 20px; text-align: center; }
-  .speak .mic { width: 96px; height: 96px; border-radius: 26px; background: var(--red); display: grid; place-items: center; box-shadow: 0 6px 0 #b81f1f; }
-  .speak .mic svg { width: 40px; height: 40px; }
-  .speak .p { font-size: 26px; font-weight: 700; }
-  .speak .e { color: var(--muted); font-size: 16px; margin-top: -12px; }
+  .steps.plain .step h3::before { content: none; }
 
   .levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
   .level { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: start; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
@@ -187,9 +183,9 @@
           <p class="lede">Learn to speak and understand everyday Gujarati, one small step at a time.</p>
           <ul class="facts">
             <li><b>5</b> levels</li>
-            <li><b>40+</b> units</li>
-            <li>Recorded voices</li>
-            <li>Speak out loud</li>
+            <li><b>44</b> units</li>
+            <li><b>550</b> words and phrases</li>
+            <li><b>4</b> games</li>
           </ul>
           <div class="cta">
             <a class="btn" href="https://bologujarati.junahs.com/" target="_blank" rel="noopener">Start learning</a>
@@ -198,7 +194,7 @@
           <p class="note">Free · No sign-up · Works in your browser</p>
           <svg class="lion" viewBox="0 0 160 190" role="img" aria-label="The Bolo Gujarati lion"><path d="M116 176c26 2 34-16 28-34" stroke="#c2661d" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M146 146c-14-4-14-20-4-32 14 8 18 24 4 32z" fill="#6b2c12"/><path d="M80 92c28 0 44 34 44 66 0 20-10 28-22 28H58c-12 0-22-8-22-28 0-32 16-66 44-66z" fill="#dd7f2e"/><g fill="#c2661d"><path d="M36 158c0-18 12-26 22-18s8 34 2 46H52c-10 0-16-10-16-28zM124 158c0-18-12-26-22-18s-8 34-2 46h8c10 0 16-10 16-28z"/></g><g fill="#ffe9c7"><rect x="30" y="172" width="28" height="16" rx="8"/><rect x="102" y="172" width="28" height="16" rx="8"/></g><path d="M58 124h18v50h-18z" fill="#dd7f2e"/><rect x="54" y="170" width="26" height="18" rx="9" fill="#ffe9c7"/><path d="M84 124h18v50h-18z" fill="#dd7f2e"/><rect x="80" y="170" width="26" height="18" rx="9" fill="#ffe9c7"/><path d="M80 140v32" stroke="#c2661d" stroke-width="3" stroke-linecap="round"/><path d="M48 88q32 14 64 0 2 22-12 24-4 12-20 18-16-6-20-18-14-2-12-24z" fill="#6b2c12"/><g fill="#dd7f2e"><circle cx="47" cy="27" r="13"/><circle cx="113" cy="27" r="13"/></g><g fill="#2d140a"><circle cx="48" cy="28" r="6.5"/><circle cx="112" cy="28" r="6.5"/></g><g fill="#6b2c12"><circle cx="116" cy="76" r="13"/><circle cx="106" cy="92" r="13"/><circle cx="90" cy="102" r="13"/><circle cx="70" cy="102" r="13"/><circle cx="54" cy="92" r="13"/><circle cx="44" cy="76" r="13"/><circle cx="44" cy="56" r="13"/><circle cx="54" cy="40" r="13"/><circle cx="70" cy="30" r="13"/><circle cx="90" cy="30" r="13"/><circle cx="106" cy="40" r="13"/><circle cx="116" cy="56" r="13"/><circle cx="80" cy="66" r="40"/></g><path d="M80 30c22 0 33 14 33 32 0 22-14 38-33 38S47 84 47 62c0-18 11-32 33-32z" fill="#dd7f2e"/><path d="M68 32q12-16 24 0l-12 12z" fill="#6b2c12"/><ellipse cx="80" cy="80" rx="20" ry="15" fill="#ffe9c7"/><path d="M71 66h18q3 0 1 4l-7 7q-3 2-6 0l-7-7q-2-4 1-4z" fill="#2d140a"/><g fill="#fff"><circle cx="64" cy="56" r="8"/><circle cx="96" cy="56" r="8"/></g><g fill="#2d140a"><circle cx="65" cy="57" r="5"/><circle cx="95" cy="57" r="5"/></g><g fill="#fff"><circle cx="67" cy="55" r="1.7"/><circle cx="97" cy="55" r="1.7"/></g><path d="M80 77v5m0 0q-5 6-11 2m11-2q5 6 11 2" stroke="#2d140a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
         </div>
-        <div class="phone"><img src="img/home.jpg" alt="Bolo Gujarati home screen: today's lesson, streak, points and Level 1" width="469" height="1015"></div>
+        <div class="phone"><img src="img/home.jpg" alt="Bolo Gujarati home screen: today's lesson, streak, points and the Level 1 journey" width="469" height="1015"></div>
       </div>
     </div>
   </div>
@@ -207,12 +203,12 @@
     <div class="wrap">
       <p class="kicker">How a lesson works</p>
       <h2>Hear it, get it, say it</h2>
-      <p class="intro">Each unit is three short lessons and a conversation. Every phrase comes with a real voice, a slow version and a tip on how to say it. You <strong>speak first, read second</strong>, so it sticks the way it would at home.</p>
+      <p class="intro">Each unit is three short lessons and a conversation. Hear every phrase at normal speed or slowly. You <strong>speak first, read second</strong>, so it sticks the way it would at home.</p>
       <div class="steps">
         <div class="step">
           <figure class="shot crop"><img src="img/new-phrase.jpg" alt="New phrase: kem chho?, How are you?, with play and slow buttons" loading="lazy" width="469" height="1015"></figure>
           <h3>Meet a phrase</h3>
-          <p>Hear it at normal speed or slowly, with a short note on the sounds.</p>
+          <p>Hear it as often as you like, with a short note when a sound or meaning needs one.</p>
         </div>
         <div class="step">
           <figure class="shot crop mid"><img src="img/quiz.jpg" alt="What does this mean? Four English answers to choose from" loading="lazy" width="469" height="1015"></figure>
@@ -220,18 +216,14 @@
           <p>Hear the Gujarati and choose what it means. No reading needed.</p>
         </div>
         <div class="step">
-          <div class="speak" aria-label="Speaking exercise">
-            <div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff6e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
-            <div class="p">ane tame?</div>
-            <div class="e">Say it out loud</div>
-          </div>
+          <figure class="shot crop mid"><img src="img/speak.jpg" alt="Say it in Gujarati: kem chho?, with a red microphone button and See your voice" loading="lazy" width="469" height="1015"></figure>
           <h3>Say it yourself</h3>
-          <p>Repeat each phrase out loud, then say it from memory.</p>
+          <p>Repeat it out loud, then from memory. See your voice next to the app's and compare the shapes.</p>
         </div>
         <div class="step">
-          <figure class="shot crop bottom"><img src="img/correct.jpg" alt="Saras! That's right: kem chho?, How are you?" loading="lazy" width="469" height="1015"></figure>
+          <figure class="shot crop bottom"><img src="img/correct.jpg" alt="Yes, that's it: majaamã, Doing well" loading="lazy" width="469" height="1015"></figure>
           <h3>Saras!</h3>
-          <p>Instant feedback, points and a daily streak to keep you coming back.</p>
+          <p>Instant feedback, points and a daily streak. A rangoli grows as you answer, and one missed day a week won't end your streak.</p>
         </div>
       </div>
     </div>
@@ -241,12 +233,12 @@
     <div class="wrap">
       <p class="kicker">The course</p>
       <h2>From kem chho? to real conversations</h2>
-      <p class="intro">Five levels built around the Gujarati you actually need: greeting family, eating together, getting around and chatting at weddings. Each level ends with a story and a speaking check.</p>
+      <p class="intro">Five levels built around the Gujarati you actually need: greeting family, eating together, getting around and chatting at weddings. Each level ends with a story and a speaking check, and takes you to a new place, from a home courtyard to the white desert of Kutch. Know some already? A short check finds where to start.</p>
       <ol class="levels">
         <li class="level"><div class="n">1</div><div><h3>First words</h3><p>Greet people, share a meal and ask simple questions.</p>
           <ul class="units"><li>Say hello</li><li>Introduce yourself</li><li>Keep up when people talk fast</li><li>Talk about family</li><li>Eat together</li><li>Count and tell the time</li></ul></div></li>
         <li class="level"><div class="n">2</div><div><h3>Getting by</h3><p>Find your way, shop and talk about your day.</p>
-          <ul class="units"><li>Find your way</li><li>Go shopping</li><li>Around the house</li><li>Say how you feel</li><li>Aunts and uncles on each side</li></ul></div></li>
+          <ul class="units"><li>Find your way</li><li>Go shopping</li><li>Around the house</li><li>Say how you feel</li><li>Say where your family is from</li><li>Aunts and uncles on each side</li></ul></div></li>
         <li class="level"><div class="n">3</div><div><h3>Making sentences</h3><p>Say what you want, what you enjoy and whose it is.</p>
           <ul class="units"><li>Can, can't and have to</li><li>Describe people and things</li><li>Meet the in-laws</li><li>Join your ideas together</li></ul></div></li>
         <li class="level"><div class="n">4</div><div><h3>Real conversations</h3><p>Make plans, eat out and get through a busy day.</p>
@@ -254,6 +246,70 @@
         <li class="level"><div class="n">5</div><div><h3>Speaking freely</h3><p>Give your opinion, tell a story and be a good host.</p>
           <ul class="units"><li>Talk about what if</li><li>Bargain and persuade</li><li>Use local sayings</li><li>Be a good host</li></ul></div></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="games">
+    <div class="wrap">
+      <p class="kicker">Games</p>
+      <h2>Four games that train your ear and your tongue</h2>
+      <p class="intro">They start with the phrases you've met, so playing is practice too.</p>
+      <div class="steps plain">
+        <div class="step">
+          <figure class="shot crop"><img src="img/kite.jpg" alt="Kite duel: three kites carrying English words" loading="lazy" width="469" height="1015"></figure>
+          <h3>Kite duel</h3>
+          <p>Hear a word and cut the kite that means it, as the wind picks up.</p>
+        </div>
+        <div class="step">
+          <figure class="shot crop"><img src="img/bazaar.jpg" alt="Busy bazaar: market stalls, a play button and three answers" loading="lazy" width="469" height="1015"></figure>
+          <h3>Busy bazaar</h3>
+          <p>Pick out one voice in a noisy crowd, like a real family gathering.</p>
+        </div>
+        <div class="step">
+          <figure class="shot crop"><img src="img/thali.jpg" alt="Fill the thali: an empty plate, Ask for: rice, and a microphone" loading="lazy" width="469" height="1015"></figure>
+          <h3>Fill the thali</h3>
+          <p>Ask for each dish out loud to fill your plate.</p>
+        </div>
+        <div class="step">
+          <figure class="shot crop"><img src="img/dandiya.jpg" alt="Dandiya partner: two dandiya sticks, Say it back in time" loading="lazy" width="469" height="1015"></figure>
+          <h3>Dandiya partner</h3>
+          <p>Say each phrase back in time with the beat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="family">
+    <div class="wrap split">
+      <div class="split-text">
+        <p class="kicker">Family</p>
+        <h2>Learn it for the people you'll say it to</h2>
+        <p class="intro">Kaka or mama? Foi or masi? Build your family tree and tap anyone to hear what to call them, on your dad's side, your mum's side and with the in-laws.</p>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Family voices</b>: hand your phone to a relative, record them, and lessons play the phrase in their voice</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Family missions</b>: 20 small things to do with a real person, such as asking which village they're from</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Practise together</b>: put the phone flat between two of you and take turns</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Where your family is from</b>: a guide to how words can sound around Rajkot, Mahesana, Anand and Surat</span></li>
+        </ul>
+      </div>
+      <figure class="shot solo"><img src="img/family.jpg" alt="Family tab: a family tree with daadaa, daadee, foee, pappaa and kaakaa" loading="lazy" width="469" height="1015"></figure>
+    </div>
+  </section>
+
+  <section id="conversations">
+    <div class="wrap split flip">
+      <div class="split-text">
+        <p class="kicker">Conversations</p>
+        <h2>No single right answer</h2>
+        <p class="intro">Visit your aunt, take a call from your cousin, shop at a market stall or chat on the train. Choose a reply, say it out loud, and the conversation goes where you take it.</p>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Hands-free lessons</b>: 5 or 10 minutes for walking, cooking or driving: hear a cue, say it, then hear the answer</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>The verb wheel</b>: turn one verb into six sentences, from "I'm coming" to "I won't be able to come"</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>A home to explore</b>: tap things in the kitchen and sitting room, or do what you're told in Gujarati</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Voice diary</b>: record yourself once a month and hear how far you've come</span></li>
+        </ul>
+      </div>
+      <div class="pair"><figure class="shot"><img src="img/chat.jpg" alt="At your aunt's door: she says aavo aavo, beso, and you choose a reply" loading="lazy" width="469" height="1015"></figure><figure class="shot"><img src="img/explore.jpg" alt="A home to explore: a kitchen with a fridge, stove, water pot and door" loading="lazy" width="469" height="1015"></figure></div>
     </div>
   </section>
 
@@ -285,10 +341,10 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Review</b>: spaced practice on what's due</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Listening only</b>: no microphone needed, good for the train</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Speaking only</b>: say each phrase out loud</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Hands-free listening</b>: phrases play one after another; understand each before the English appears</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><span><b>Favourites</b>: star any phrase and practise just those</span></li>
         </ul>
       </div>
-      <figure class="shot solo"><img src="img/practice.jpg" alt="Practice screen: Review, Listening only, Speaking only and Hands-free listening" loading="lazy" width="469" height="1015"></figure>
+      <figure class="shot solo"><img src="img/practice.jpg" alt="Practice screen: the four games, with Review below" loading="lazy" width="469" height="1015"></figure>
     </div>
   </section>
 
@@ -314,9 +370,12 @@
       <h2>Your Gujarati, your way</h2>
       <p class="intro">A few settings so it fits how you learn.</p>
       <div class="extras">
-        <div class="extra"><div class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff6e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="#fff6e6"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div><h3>Two voices</h3><p>Hear a woman, a man or both, so you get used to different speakers.</p></div>
+        <div class="extra"><div class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff6e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="#fff6e6"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div><h3>Two voices</h3><p>Hear a woman's voice, a man's or both. They're computer-made, so add your family's voices for the real thing.</p></div>
         <div class="extra"><div class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff6e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></div><h3>Script when you want it</h3><p>Learn by ear first, and switch on Gujarati script in lessons when you're ready.</p></div>
-        <div class="extra"><div class="ic" style="background:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="#17171f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Phone and browser</h3><p>Set a daily goal. Progress saves after every answer, and a code moves it between devices.</p></div>
+        <div class="extra"><div class="ic" style="background:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="#17171f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Phone and computer</h3><p>Progress saves on your device after every answer, and a code moves your lessons and points to another one.</p></div>
+        <div class="extra"><div class="ic" style="background:var(--gold)"><svg viewBox="0 0 24 24" fill="none" stroke="#17171f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></div><h3>Works offline</h3><p>Save every lesson to your device from Options, then learn without a connection.</p></div>
+        <div class="extra"><div class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff6e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>The Gujarati ear</h3><p>An optional 145 MB download that checks your speech on your own device and hints at which sound to work on. Needs a fairly recent phone or computer.</p></div>
+        <div class="extra"><div class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff6e6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q5 6 0 11-5-5 0-11zM4 15h16q-2 6-8 6t-8-6z"/></svg></div><h3>Festival days</h3><p>The app dresses up for Uttarayan, Dhuleti, Navratri and Diwali, with phrases or a game to match.</p></div>
       </div>
     </div>
   </section>
